@@ -1,0 +1,161 @@
+<app-header
+  (menuToggle)="onMenuToggle()"
+  (createBoard)="onCreateBoard()">
+</app-header>
+
+<div class="main-layout">
+  <app-sidebar
+    [isOpen]="sidebarOpen"
+    [isCollapsed]="sidebarCollapsed"
+    (close)="onSidebarClose()"
+    (toggleCollapse)="onSidebarToggle()">
+  </app-sidebar>
+
+  <main>
+    <!-- ✅ Header con botones de vista a la derecha -->
+    <div class="dashboard-header">
+      <div>
+        <h1>Mis Tableros</h1>
+        <p>Gestiona todos tus proyectos en un solo lugar</p>
+      </div>
+
+      <!-- ✅ Botones de vista alineados a la derecha -->
+      <div class="view-toggle">
+        <button
+          class="view-btn"
+          [class.active]="activeView === 'grid'"
+          (click)="setView('grid')"
+          title="Vista de cuadrícula">
+          <i class="fas fa-th"></i>
+        </button>
+        <button
+          class="view-btn"
+          [class.active]="activeView === 'list'"
+          (click)="setView('list')"
+          title="Vista de lista">
+          <i class="fas fa-list"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Vista Grid -->
+    <ng-container *ngIf="activeView === 'grid'">
+      <!-- ✅ Tableros destacados (solo si hay favoritos) - CON ICONO SEPARADO -->
+      <app-boards-section
+        *ngIf="featuredBoards.length > 0"
+        title="Tableros destacados"
+        icon="fas fa-star"
+        iconColor="#f2d600"
+        [boards]="featuredBoards"
+        [showCreateCard]="false"
+        (boardClick)="onBoardClick($event)"
+        (favoriteToggle)="onFavoriteToggle($event)"
+        (viewAll)="onViewAll()">
+      </app-boards-section>
+
+      <!-- ✅ Tableros recientes (siempre visible si hay tableros) - CON ICONO SEPARADO -->
+      <app-boards-section
+        *ngIf="recentBoards.length > 0"
+        [title]="featuredBoards.length > 0 ? 'Tableros recientes' : 'Mis Tableros'"
+        [icon]="featuredBoards.length > 0 ? 'fas fa-clock' : 'fas fa-th-large'"
+        iconColor="#0079bf"
+        [boards]="recentBoards"
+        [showCreateCard]="true"
+        (boardClick)="onBoardClick($event)"
+        (favoriteToggle)="onFavoriteToggle($event)"
+        (createBoard)="onCreateBoard()"
+        (viewAll)="onViewAll()">
+      </app-boards-section>
+
+      <!-- Mensaje cuando no hay tableros -->
+      <div class="empty-state" *ngIf="allBoards.length === 0 && !isLoading">
+        <i class="fas fa-folder-open"></i>
+        <h3>No tienes tableros aún</h3>
+        <p>Crea tu primer tablero para comenzar a organizar tus proyectos</p>
+        <button class="btn btn-primary" (click)="onCreateBoard()">
+          <i class="fas fa-plus"></i>
+          Crear primer tablero
+        </button>
+      </div>
+
+      <!-- Indicador de carga -->
+      <div class="loading-state" *ngIf="isLoading">
+        <i class="fas fa-spinner fa-spin"></i>
+        <p>Cargando tableros...</p>
+      </div>
+    </ng-container>
+
+    <!-- Vista Lista -->
+    <ng-container *ngIf="activeView === 'list'">
+      <div class="boards-list">
+        <div class="list-header">
+          <div class="list-col">Nombre</div>
+          <div class="list-col">Miembros</div>
+          <div class="list-col">Tareas</div>
+          <div class="list-col">Adjuntos</div>
+          <div class="list-col">Acciones</div>
+        </div>
+
+        <div
+          class="list-item"
+          *ngFor="let board of allBoards"
+          (click)="onBoardClick(board)">
+          <div class="list-col board-name">
+            <div class="board-color" [class]="board.gradient"></div>
+            <div class="board-info">
+              <h4>{{ board.title }}</h4>
+              <p>{{ board.description }}</p>
+            </div>
+          </div>
+          <div class="list-col">
+            <div class="board-members">
+              <div
+                class="member-avatar"
+                *ngFor="let member of board.members.slice(0, 3)"
+                [style.background]="member.color">
+                {{ member.initials }}
+              </div>
+              <div class="member-avatar more" *ngIf="board.members.length > 3">
+                +{{ board.members.length - 3 }}
+              </div>
+            </div>
+          </div>
+          <div class="list-col">
+            <span class="badge">
+              <i class="fas fa-tasks"></i>
+              {{ board.tasksCount }}
+            </span>
+          </div>
+          <div class="list-col">
+            <span class="badge">
+              <i class="fas fa-paperclip"></i>
+              {{ board.attachmentsCount }}
+            </span>
+          </div>
+          <div class="list-col actions">
+            <button
+              class="icon-btn"
+              [class.active]="board.isFavorite"
+              (click)="onFavoriteToggle(board); $event.stopPropagation()">
+              <i [class]="board.isFavorite ? 'fas fa-star' : 'far fa-star'"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mensaje cuando no hay tableros en lista -->
+        <div class="empty-state-list" *ngIf="allBoards.length === 0">
+          <i class="fas fa-folder-open"></i>
+          <p>No hay tableros aún</p>
+        </div>
+      </div>
+    </ng-container>
+  </main>
+</div>
+
+<!-- Modal de creación de tablero -->
+<app-create-board-modal
+  [isOpen]="showCreateModal"
+  [workspaceId]="1"
+  (close)="onCloseModal()"
+  (create)="onBoardCreated($event)">
+</app-create-board-modal>

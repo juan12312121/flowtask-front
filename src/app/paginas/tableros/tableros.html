@@ -1,0 +1,118 @@
+<!-- ✅ HEADER COMPONENT -->
+<app-header
+  (menuToggle)="onMenuToggle()">
+</app-header>
+
+<!-- ✅ LAYOUT CONTAINER CON FLEX -->
+<div class="main-layout">
+
+  <!-- ✅ SIDEBAR COMPONENT -->
+  <app-sidebar
+    [isOpen]="sidebarOpen"
+    [isCollapsed]="sidebarCollapsed"
+    (close)="onSidebarClose()"
+    (toggleCollapse)="onSidebarToggle()">
+  </app-sidebar>
+
+  <!-- ✅ CONTENIDO PRINCIPAL -->
+  <main>
+
+    <!-- Loader mientras se carga el tablero -->
+    <div *ngIf="isLoading" class="loader-container">
+      <div class="loader"></div>
+      <p>Cargando tablero...</p>
+    </div>
+
+    <!-- Contenido del tablero -->
+    <div *ngIf="!isLoading" class="tablero-wrapper">
+
+      <!-- Header del tablero con botón volver -->
+      <div class="tablero-header">
+        <div class="tablero-title-section">
+          <h1 class="tablero-title">
+            <i class="fas fa-columns" [style.color]="tableroColor"></i>
+            {{ tableroNombre }}
+          </h1>
+          <button class="btn-back" (click)="volverAInicio()">
+            <i class="fas fa-arrow-left"></i>
+            Volver a inicio
+          </button>
+        </div>
+      </div>
+
+      <!-- ✅ CONTENEDOR DE LISTAS KANBAN -->
+      <div class="board-container">
+
+        <!-- ✅ LISTAS EXISTENTES -->
+        <div class="board-list" *ngFor="let lista of listas">
+          <div class="list-header">
+            <div class="list-title">
+              <i class="fas fa-list"></i>
+              {{ lista.nombre }}
+              <span class="card-count">{{ lista.tarjetas?.length || 0 }}</span>
+            </div>
+            <button class="list-options" (click)="onListOptions(lista.id)">
+              <i class="fas fa-ellipsis-h"></i>
+            </button>
+          </div>
+
+          <!-- Contenedor de tarjetas (vacío por ahora) -->
+          <div class="cards-container" [attr.data-list-id]="lista.id">
+            <!-- Estado vacío -->
+            <div class="empty-list">
+              <i class="fas fa-inbox"></i>
+              <p>No hay tarjetas en esta lista</p>
+            </div>
+          </div>
+
+          <!-- Botón para añadir tarjeta -->
+          <button class="add-card-btn" (click)="onAddCard(lista.id)">
+            <i class="fas fa-plus"></i>
+            Añadir tarjeta
+          </button>
+        </div>
+
+        <!-- ✅ BOTÓN PARA AÑADIR LISTA O FORMULARIO INLINE -->
+        <div class="add-list-container" *ngIf="!modoCrearLista" (click)="onAddList()">
+          <i class="fas fa-plus"></i>
+          <span>{{ listas.length === 0 ? 'Crear primera lista' : 'Añadir otra lista' }}</span>
+        </div>
+
+        <!-- ✅ FORMULARIO INLINE PARA CREAR LISTA -->
+        <div class="new-list-form" *ngIf="modoCrearLista">
+          <input
+            type="text"
+            class="new-list-input"
+            [(ngModel)]="nombreNuevaLista"
+            placeholder="Nombre de la lista..."
+            maxlength="50"
+            (keyup.enter)="crearLista()"
+            (keyup.escape)="cancelarCrearLista()"
+            [disabled]="creandoLista">
+
+          <div class="form-actions">
+            <button
+              class="btn-crear-lista"
+              (click)="crearLista()"
+              [disabled]="creandoLista || !nombreNuevaLista.trim()">
+              <i class="fas" [class.fa-check]="!creandoLista" [class.fa-spinner]="creandoLista" [class.fa-spin]="creandoLista"></i>
+              {{ creandoLista ? 'Creando...' : 'Crear lista' }}
+            </button>
+            <button
+              class="btn-cancelar"
+              (click)="cancelarCrearLista()"
+              [disabled]="creandoLista">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ✅ ESTADO VACÍO (solo cuando no hay listas) -->
+
+
+    </div>
+  </main>
+
+</div>

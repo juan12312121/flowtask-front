@@ -1,0 +1,26 @@
+<section class="boards-section">
+  <div class="section-header">
+    <!-- ✅ Título con icono opcional -->
+    <h2>
+      <i *ngIf="icon" [class]="icon" [style.color]="iconColor"></i>
+      {{ title }}
+    </h2>
+    <a href="#" (click)="onViewAll($event)">
+      Ver todos <i class="fas fa-arrow-right"></i>
+    </a>
+  </div>
+  <div class="boards-grid">
+    <app-board-card
+      *ngFor="let board of boards"
+      [board]="board"
+      (boardClick)="onBoardClick($event)"
+      (favoriteToggle)="onFavoriteToggle($event)">
+    </app-board-card>
+
+    <app-board-card
+      *ngIf="showCreateCard"
+      [isCreateCard]="true"
+      (createBoard)="onCreateBoard()">
+    </app-board-card>
+  </div>
+</section>

@@ -1,0 +1,381 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f4f5f7;
+}
+
+.main-layout {
+  display: flex;
+  height: calc(100vh - 60px);
+  position: relative;
+}
+
+main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem;
+}
+
+/* ✅ HEADER CON BOTONES A LA DERECHA */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  gap: 2rem;
+}
+
+.dashboard-header > div:first-child {
+  flex: 1;
+}
+
+.dashboard-header h1 {
+  font-size: 2rem;
+  color: #172b4d;
+  margin-bottom: 0.5rem;
+  font-weight: 800;
+}
+
+.dashboard-header p {
+  color: #5e6c84;
+  font-size: 1rem;
+}
+
+/* ✅ ELIMINAR view-options YA QUE LOS BOTONES ESTÁN EN EL HEADER */
+.view-options {
+  display: none;
+}
+
+/* ✅ BOTONES DE VISTA (AHORA DENTRO DEL HEADER) */
+.view-toggle {
+  display: flex;
+  gap: 0.5rem;
+  background: white;
+  padding: 0.25rem;
+  border-radius: 6px;
+  border: 2px solid #dfe1e6;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+.view-btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 4px;
+  color: #5e6c84;
+  transition: all 0.3s ease;
+}
+
+.view-btn.active {
+  background: #0079bf;
+  color: white;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: white;
+  border-radius: 12px;
+  margin-top: 2rem;
+}
+
+.empty-state i {
+  font-size: 4rem;
+  color: #dfe1e6;
+  margin-bottom: 1rem;
+}
+
+.empty-state h3 {
+  font-size: 1.5rem;
+  color: #172b4d;
+  margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+  color: #5e6c84;
+  margin-bottom: 1.5rem;
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0079bf, #0052cc);
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== VISTA LISTA ===== */
+.boards-list {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.07);
+  margin-top: 1rem;
+}
+
+.list-header {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 120px 120px 100px;
+  gap: 1.5rem;
+  padding: 1rem 1.5rem;
+  background: #f4f5f7;
+  border-bottom: 2px solid #dfe1e6;
+  font-weight: 700;
+  color: #172b4d;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  align-items: center;
+}
+
+.list-item {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 120px 120px 100px;
+  gap: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #f4f5f7;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  align-items: center;
+}
+
+.list-item:last-child {
+  border-bottom: none;
+}
+
+.list-item:hover {
+  background: #f9fafb;
+}
+
+.list-col {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Columna del nombre del tablero */
+.board-name {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.board-color {
+  width: 4px;
+  min-width: 4px;
+  height: 50px;
+  border-radius: 2px;
+  background: linear-gradient(135deg, #0079bf, #0052cc);
+  flex-shrink: 0;
+}
+
+.board-color.gradient-1 {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.board-color.gradient-2 {
+  background: linear-gradient(135deg, #f093fb, #f5576c);
+}
+
+.board-color.gradient-3 {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+}
+
+.board-color.gradient-4 {
+  background: linear-gradient(135deg, #43e97b, #38f9d7);
+}
+
+.board-color.gradient-5 {
+  background: linear-gradient(135deg, #fa709a, #fee140);
+}
+
+.board-info {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.board-info h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #172b4d;
+  margin-bottom: 0.25rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.board-info p {
+  font-size: 0.85rem;
+  color: #5e6c84;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.board-members {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.member-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid white;
+  margin-left: -8px;
+  background: #c377e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.member-avatar:first-child {
+  margin-left: 0;
+}
+
+.member-avatar.more {
+  background: #f4f5f7;
+  color: #5e6c84;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: #f4f5f7;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: #5e6c84;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge i {
+  font-size: 0.85rem;
+}
+
+.actions {
+  justify-content: center;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #5e6c84;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.icon-btn:hover {
+  background: #f4f5f7;
+}
+
+.icon-btn.active {
+  color: #f2d600;
+}
+
+.empty-state-list {
+  text-align: center;
+  padding: 3rem;
+  color: #5e6c84;
+}
+
+.empty-state-list i {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: #dfe1e6;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .list-header,
+  .list-item {
+    grid-template-columns: 2fr 1fr 100px 100px 80px;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  main {
+    padding: 1.5rem;
+  }
+
+  /* ✅ En móvil, los botones van debajo del header */
+  .dashboard-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .view-toggle {
+    justify-content: center;
+    align-self: stretch;
+  }
+
+  .list-header {
+    display: none;
+  }
+
+  .list-item {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+
+  .list-col {
+    padding: 0;
+  }
+
+  .board-name {
+    flex-direction: row;
+    gap: 1rem;
+  }
+
+  .board-color {
+    height: 60px;
+  }
+
+  .actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .view-btn {
+    flex: 1;
+  }
+}

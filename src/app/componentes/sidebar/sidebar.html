@@ -1,0 +1,37 @@
+<div class="sidebar-overlay"
+     [class.active]="isOpen"
+     (click)="onOverlayClick()"></div>
+
+<aside [class.open]="isOpen" [class.collapsed]="isCollapsed">
+  <div class="sidebar-header">
+    <h2>Navegación</h2>
+    <button class="sidebar-toggle" (click)="onToggleCollapse()">
+      <i class="fas" [class.fa-bars]="!isCollapsed" [class.fa-chevron-right]="isCollapsed"></i>
+    </button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section" *ngFor="let section of navSections">
+      <div class="nav-section-title">{{ section.title }}</div>
+
+      <a *ngFor="let item of section.items"
+         [routerLink]="item.route || null"
+         class="nav-item"
+         [class.active]="item.active"
+         [attr.data-tooltip]="item.tooltip"
+         (click)="onNavItemClick(section, item, $event)">
+        <i [class]="item.icon"></i>
+        <span>{{ item.label }}</span>
+        <span class="count" *ngIf="item.count">{{ item.count }}</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ✅ Botón de cerrar sesión al final del sidebar -->
+  <div class="sidebar-footer">
+    <button class="logout-btn" (click)="onLogout()" [attr.data-tooltip]="'Cerrar sesión'">
+      <i class="fas fa-sign-out-alt"></i>
+      <span>Cerrar sesión</span>
+    </button>
+  </div>
+</aside>

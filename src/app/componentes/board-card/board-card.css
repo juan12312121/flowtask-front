@@ -1,0 +1,178 @@
+:host {
+  display: block;
+}
+
+.board-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.07);
+  border: 2px solid transparent;
+}
+
+.board-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  border-color: #0079bf;
+}
+
+.board-cover {
+  height: 100px;
+  background: linear-gradient(135deg, #0079bf, #0052cc);
+  position: relative;
+}
+
+.board-cover.gradient-1 {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.board-cover.gradient-2 {
+  background: linear-gradient(135deg, #f093fb, #f5576c);
+}
+
+.board-cover.gradient-3 {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+}
+
+.board-cover.gradient-4 {
+  background: linear-gradient(135deg, #43e97b, #38f9d7);
+}
+
+.board-cover.gradient-5 {
+  background: linear-gradient(135deg, #fa709a, #fee140);
+}
+
+.board-favorite {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  border: none;
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.board-favorite:hover {
+  background: rgba(255, 255, 255, 0.5);
+  transform: scale(1.1);
+}
+
+.board-favorite.active {
+  background: #f2d600;
+  color: #172b4d;
+}
+
+.board-content {
+  padding: 1.25rem;
+}
+
+.board-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #172b4d;
+}
+
+.board-description {
+  font-size: 0.85rem;
+  color: #5e6c84;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.board-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.board-members {
+  display: flex;
+  align-items: center;
+}
+
+.member-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid white;
+  margin-left: -8px;
+  background: #c377e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.member-avatar:first-child {
+  margin-left: 0;
+}
+
+.member-avatar.more {
+  background: #f4f5f7;
+  color: #5e6c84;
+}
+
+.board-stats {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: #5e6c84;
+}
+
+.board-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Create Board Card */
+.create-board-card {
+  background: #f4f5f7;
+  border: 2px dashed #dfe1e6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.create-board-card:hover {
+  background: white;
+  border-color: #0079bf;
+  transform: translateY(-5px);
+}
+
+.create-board-card i {
+  font-size: 2.5rem;
+  color: #5e6c84;
+  margin-bottom: 1rem;
+}
+
+.create-board-card:hover i {
+  color: #0079bf;
+}
+
+.create-board-card span {
+  font-weight: 600;
+  color: #172b4d;
+}

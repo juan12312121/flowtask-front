@@ -1,0 +1,35 @@
+<header>
+  <div class="header-left">
+    <button class="menu-toggle" (click)="onMenuToggle()">
+      <i class="fas fa-bars"></i>
+    </button>
+    <a routerLink="/dashboard" class="logo">
+      <div class="logo-icon">
+        <i class="fas fa-columns"></i>
+      </div>
+      FlowBoard
+    </a>
+    <div class="search-bar">
+      <i class="fas fa-search"></i>
+      <input
+        type="text"
+        placeholder="Buscar tableros, proyectos..."
+        [(ngModel)]="searchQuery"
+        (input)="onSearch($event)">
+    </div>
+  </div>
+  <div class="header-right">
+    <button class="btn-create" (click)="onCreateBoard()">
+      <i class="fas fa-plus"></i>
+      Crear tablero
+    </button>
+    <div class="header-icon" (click)="onNotifications()">
+      <i class="fas fa-bell"></i>
+      <span class="notification-badge" *ngIf="notificationCount > 0"></span>
+    </div>
+    <div class="header-icon" (click)="onHelp()">
+      <i class="fas fa-question-circle"></i>
+    </div>
+    <div class="user-avatar" (click)="onUserMenu()">{{ userInitials }}</div>
+  </div>
+</header>
